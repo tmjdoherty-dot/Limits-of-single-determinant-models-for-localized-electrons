@@ -2,8 +2,6 @@
 
 **Author:** Thomas Doherty, with computational and theory assistance from Codex (OpenAI)
 
-**Status:** Preliminary research · 19 December 2026 · Awaiting independent expert verification
-
 This repository investigates how time-reversal symmetry constrains electron occupancy in Slater determinants and how spin–orbit coupling affects the accuracy of single- and two-determinant approximations.
 
 It contains analytical derivations, numerical validation, molecular configuration-interaction calculations, Python code and archived results.
