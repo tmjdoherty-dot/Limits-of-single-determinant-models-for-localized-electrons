@@ -1,0 +1,84 @@
+✓ Initialized. View run at 
+https://modal.com/apps/[removed]/main/ap-WrH8y1G7ycjlpvLj7CwwxF
+✓ Created objects.
+├── ✓ Uploaded 
+│   ~\Documents\Claude_Workplace\Research_3\data\workspaces\4a0573
+│   3af33b1786\work\subjects\chemistry\kramers_occupancy\code\transfer_modal.py
+├── ✓ Uploaded PythonPackage:molecule, PythonPackage:transfer
+└── ✓ Created Function task.
+220.95 ['U', 'O', 1.8] [np.float64(0.944107), np.float64(0.499989)]
+222.66 ['U', 'O', 2.4] [np.float64(0.809677), np.float64(0.804693)]
+227.06 ['Th', 'O', 2.2] [np.float64(0.995072), np.float64(0.995228)]
+227.45 ['U', 'O', 2.1] [np.float64(0.999321), np.float64(0.999284)]
+Task's current input(s) ["in-01MA65K3VHFZRPP32ZZXHF204N:1797651009394-0"] cancelled because: Task's current input in-01MA65K3VHFZRPP32ZZXHF204N:1797651009394-0 hit its timeout of 240s
+[modal-client] 2026-12-19T03:34:12+0000 Received a cancellation signal while processing input ('in-01MA65K3VHFZRPP32ZZXHF204N:1797651009394-0',)
+Stopping app - uncaught exception raised locally: FunctionTimeoutError("Task's current input in-01MA65K3VHFZRPP32ZZXHF204N:1797651009394-0 hit its timeout of 240s").
+Task's current input(s) ["in-01MA65K42YJ7B7C7HQVY7PW6QR:1797651009632-0"] cancelled because: Task's current input in-01MA65K42YJ7B7C7HQVY7PW6QR:1797651009632-0 hit its timeout of 240s
+[modal-client] 2026-12-19T03:34:15+0000 Received a cancellation signal while processing input ('in-01MA65K42YJ7B7C7HQVY7PW6QR:1797651009632-0',)
+Traceback (most recent call last):
+  File "~\Documents\Claude_Workplace\Research_3\data\workspaces\4a05733af33b1786\work\subjects\chemistry\kramers_occupancy\code\transfer_modal.py", line 35, in <module>
+    run(jobs,"transfer")
+  File "~\Documents\Claude_Workplace\Research_3\data\workspaces\4a05733af33b1786\work\subjects\chemistry\kramers_occupancy\code\transfer_modal.py", line 22, in run
+    for row in task.map(jobs,order_outputs=False):
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\modal\_utils\async_utils.py", line 858, in __iter__
+    yield from run_async_gen(runner, self._async_iterable)
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\modal\_utils\async_utils.py", line 958, in run_async_gen
+    next_yield = runner.run(gen.asend(next_send))  # type: ignore[arg-type]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\synchronicity\async_utils.py", line 82, in run
+    return self._loop.run_until_complete(wrapper_coro())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\synchronicity\async_utils.py", line 48, in wrapper_coro
+    return await coro_task
+           ^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\modal\_utils\async_utils.py", line 768, in asend
+    return await self.gen.asend(value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\modal\parallel_map.py", line 1042, in _map_async
+    async for output in _map_helper(
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\modal\parallel_map.py", line 1015, in _map_helper
+    async for output in map_output_stream:
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\modal\_utils\async_utils.py", line 1132, in async_merge
+    raise item.value
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\modal\_utils\async_utils.py", line 1111, in producer
+    async for item in stream:
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\modal\_object.py", line 61, in wrapped
+    async for item in stream:
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\modal\_functions.py", line 1992, in _map
+    async for item in stream:
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\modal\parallel_map.py", line 971, in _map_invocation_inputplane
+    async for maybe_output in merged:
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\modal\_utils\async_utils.py", line 1132, in async_merge
+    raise item.value
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\modal\_utils\async_utils.py", line 1111, in producer
+    async for item in stream:
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\modal\parallel_map.py", line 926, in poll_outputs
+    async for idx, output in streamer:
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\modal\_utils\async_utils.py", line 1261, in async_map_ordered
+    async for output_idx, output_item in stream:
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\modal\_utils\async_utils.py", line 1237, in async_map
+    async for item in stream:
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\modal\_utils\async_utils.py", line 1132, in async_merge
+    raise item.value
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\modal\_utils\async_utils.py", line 1111, in producer
+    async for item in stream:
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\modal\_utils\async_utils.py", line 1226, in worker
+    res = await prevent_cancellation_abortion(async_mapper_func(item.value))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\modal\_utils\async_utils.py", line 1191, in prevent_cancellation_abortion
+    return await asyncio.shield(t)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\modal\_utils\async_utils.py", line 1250, in mapper_func_wrapper
+    return (tup[0], await async_mapper_func(tup[1]))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\modal\parallel_map.py", line 915, in fetch_output
+    raise e
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\modal\parallel_map.py", line 910, in fetch_output
+    output = await _process_result(item.result, item.data_format, input_plane_stub, client)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\modal\_utils\function_utils.py", line 534, in _process_result
+    raise FunctionTimeoutError(result.exception)
+modal.exception.FunctionTimeoutError: Task's current input in-01MA65K3VHFZRPP32ZZXHF204N:1797651009394-0 hit its timeout of 240s

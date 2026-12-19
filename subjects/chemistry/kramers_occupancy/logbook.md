@@ -1,0 +1,155 @@
+# Kramers occupancy
+## 2026-12-19
+- All odd fragment conjecture — NOT_TOUCHED both.
+- Stable polynomial version — NOT_TOUCHED both.
+- Sequential measurement proposal — NOT_TOUCHED both.
+- Selected pairs and stronger square-root product guess — NOT_TOUCHED both.
+- Fourth-root product and dimer equality — NOT_TOUCHED both.
+- Gutzwiller projection and Slater overlap literature query — NOT_TOUCHED paper catalog. Only check.py permitted for novelty.
+- Prediction — joint single occupancy bounded by 2^(-k/2). Equality expected only on isolated balanced dimers. Extra orbitals per measured fragment remain open.
+- Estimates — each tiny local matrix check under 5 s, single-threaded double precision. Record queries 5–20 s each. Inspect at completion and at 60 s if still running.
+- Dimension-independent stability and threshold matching — NOT_TOUCHED both.
+- Tilted affinity and polar dimer equality — NOT_TOUCHED both.
+- Spin-sector overlap extremizers — NOT_TOUCHED both.
+- Negative dependence and rigidity literature query — NOT_TOUCHED paper catalog.
+- 49 tests in code/verify.py, 0.8 s including startup. New (unconfirmed) — direct minors vs complementary subsets agreed within 7.78e-16. See data_checks.jsonl.
+- Balanced and polar dimers saturated their respective bounds for k = 2,4,6,8. New (unconfirmed). Next — test charges held fixed.
+- Eight mixed and 24 random controls reached at most 0.433 and 0.682 of the occupation bound. New (unconfirmed). No failed assertions.
+- Internal and bath rotations at four angles verified stability estimates. New (unconfirmed). Odd k = 5 dimer cut gave 1/8, no optimality claim.
+- Prediction — mixing one end of two balanced dimers by pi/4 gives 3/16 at unchanged local charges. Estimate under 5 s for code/controls.py.
+- Noise — at pi/4 the floating-point matching test failed after three saved cases. Ties at 1/8 were rounded upward. Count within 1e-14 of the threshold as weak and repeat.
+- New (unconfirmed) — control rerun plus original checks in 1.1 s. Five angles gave 1/4 to 3/16 and back at fixed charges. Ten fixed-charge mixtures stayed below the ceiling. See data_controls.jsonl.
+- New (unconfirmed) — projected spin overlaps saturated for k = 4,6,8. Known but neat — a broken-symmetry determinant gave unit probability.
+- Fresh direct replay of 49 + 19 cases passed in 0.9 s. No long runs.
+- New (unconfirmed) — affinity, explicit reconstructed projector, bath norm and final stability assertions added. Fresh 49 + 19 passed in 0.9 s, 13 original cases with B below 1/4.
+- Next — sharp odd-site limit, odd charge on multi-orbital fragments, and best threshold for stable recovery.
+
+## 2026-12-19 · continuation
+- Estimates — environment check under 4 s, check.py 5–20 s each, tiny local controls under 5 s per test. Inspect at completion and at 60 s for any still running.
+- Prediction — bounding both factors on the larger side of a cut gives the sharp odd ceiling. Shell parity and spin–orbit controls to follow.
+- Sharp odd formula via larger cut — NOT_TOUCHED both.
+- Arbitrary shell odd charge bound — NOT_TOUCHED both.
+- Br2 and I2 spin–orbit shell witness — NOT_TOUCHED both.
+- Python module profile [removed] available. No local PySCF. Modal cold start and PySCF integral pilot estimated 90 s, check at 45 s. Parallel element probes, one CPU per task, double precision for energy splittings.
+- Pilot data_pilot.jsonl — 4 elements returned in 23 s of app time. CRENBL ECPso nonzero on Cl, Br, I. At lacks SO in that set, omitted. Known but neat.
+- Specified odd counts via auxiliary thresholds — NOT_TOUCHED both.
+- Prediction — p-shell charge localization rises on stretching. SO may shift localization and best determinant overlap differently. I2 single geometry pilot estimated 30 s incl. startup, then parallel jobs. Time check 60 s if needed.
+- I2 2.7 Å mo pilot — 0.58 s worker, 8.77 s to first row. q rises 0.66516 to 0.66871. Atomic SO gives lower doublet and upper quartet. Next — Cl, Br, I at 6 distances with 2 active constructions. Estimate 55 s parallel including overhead, check by 60 s.
+- Main grid — 35 further rows in 10 s of app time. Near-degenerate ground spaces at largest distances (Br, I both modes and Cl project) make individual eigenvector comparison unreliable. Noise — exclude these five from single-state interpretation.
+- Prediction — around I2 3.15 Å best scalar determinant should exceed 90% squared overlap, SO could fall below. Br2 intermediate distances as comparison. Additional grid at 0.02 Å for I and Br, both modes, estimated 35 s parallel.
+- Fine grid — 28 rows in 11 s. New (unconfirmed) — I2 3.14 Å crosses an illustrative 90% best squared overlap in both constructions, 3.56 Å crosses 80% even by the shell ceiling on the SO side. Next — independent electron-space verification. Estimated under 5 s per local tiny control.
+- I2 numerical crossings query — NOT_TOUCHED both.
+- Proof plan — homogeneous auxiliary samples, external tilts, induction on conditional laws to derive negative association without outside sources. Threshold flips also give the local tail product.
+- Sharp odd equality via purification — NOT_TOUCHED both, top found 0.45 own and 0.39 papers. Recheck.
+- Threshold product bound — NOT_TOUCHED both.
+- Independent electron CI in code/electrons.py, data_electrons.jsonl — 64 jobs in 3.2 s, 59 clear at all four scales. Maximum discrepancy 1.63e-13. New (unconfirmed).
+- Odd maximizer spectrum recheck — NOT_TOUCHED both (max found 0.14 own, 0.37 papers).
+- Saved-data comparison under 1 s — all 59 clear jobs show q increasing and best overlap decreasing at each sampled SO strength. New (unconfirmed).
+- Monotonicity on SO grid — NOT_TOUCHED both.
+- Saved-data tangent — top two squared weights increase for stretched I2 and Br2 even as top weight decreases. Test random SO orientations at fixed spectrum, global spin controls and independently reconstructed natural spectra. Estimated under 5 s.
+- One versus two determinants — NOT_TOUCHED both.
+- code/responses.py in 1.8 s — global spin invariance passed. Random spatial SO rotations gave same reversal in 191/192 stretched vs 0/128 short cases. Known but neat — reversal not distinctive of physical SO orientation. See data_responses.jsonl.
+- Estimate under 5 s for tiny shell checks, 3–5 s for CI spectrum replay.
+- CI all six paired natural weights verified in 3.7 s to 1.63e-13 maximum discrepancy across metrics. See data_spectra.jsonl.
+- code/shells.py — 32 direct sums in 2.5 s, odd saturation through k=9. Balanced and polar grouped cases passed. 24 random controls reached at most 0.277 of uniform sharp bound. New (unconfirmed).
+- Table audit code/tables.py passed in 1 s. New (unconfirmed) — all retained cases consistent, 59 of 64. Final link and rounding checks estimated under 4 s.
+- Link check passed. Noise — first audit missed Unicode subscripts in the shell pipe. Explicit code point and row-count assertions matched 16 rows, two last-place rounding corrections in finding 6. No change in conclusions.
+- Next — unrestricted odd parity for more than two shells, larger active spaces and ground-subspace fidelities at dissociation.
+
+## 2026-12-19 · parity, mechanism and active-space continuation
+- Estimates — profile under 5 s, novelty checks 5–20 s each, tiny local controls or archived summaries under 5 s per test. Inspect on return and by 60 s if outstanding. Timing file checked.
+- Unrestricted shell parity — NOT_TOUCHED both.
+- Iodine expanded active spaces — NOT_TOUCHED both.
+- Conditional two-hole spectrum bound — NOT_TOUCHED both.
+- Singlet response and natural orbital relaxation — NOT_TOUCHED both.
+- Modal profile as required. Prediction — adding two 5s orbitals preserves both signs, weakens the 80% crossing. Double precision for fidelity changes. CAS(14,8) pilot estimated 30 s incl. startup, inspect at 60 s if needed.
+- Noise — pilot failed in 10 s with a fixed 12-spinor time reversal matrix. Generalized to input dimension. Retry same estimate.
+- Pilot 7.5 s app. New (unconfirmed) — F1 0.819 to 0.779, F2 0.99416 to 0.99496. Estimate 25 s parallel remaining 11, check at 60 s.
+- CAS(14,8) remaining 11 jobs returned in 8.9 s app. Both 3.56 Å cases cross 80%. Next — unfreeze virtuals 2 and 3, nondegenerate across grid. Pilot CAS(14,9) estimate 30 s, CAS(14,10) 55 s, inspect on return and by 60 s. Project onto original valence orbitals for rigorous fidelity brackets.
+- Pilots 12 s and 51 s app, 1.7 and 43 s workers, startup/shutdown delays from Modal log streaming. Loss 0.00268 and 0.00634. Residual below 2e-11. Next — remaining 30 jobs parallel estimated 130 s, check by 65 s. CPU iterative diagonalization, no brute force.
+- Mid-run check — 30/32 archived incl pilots, 4 Å coupled ten-orbital cases pending. Residuals <5e-11, no errors. Next — resolve orbital rotation and scalar response by perturbation theory in the original 320 controls. Estimate 3 s per local geometry pair incl finite difference.
+- Extended grid — 32 archived, remaining jobs in 87.3 s app. New (unconfirmed) — F1 brackets always separate 80% at 3.56 Å. F2 certified increase in project at 4 Å for both larger spaces, mo at 3.56 unresolved. 
+- code/mechanism.py — finite difference tolerance failed at step .001. Repeated at .0002, max error 7.14e-6. 1.1 s. New (unconfirmed) — only 54/192 stretched random positive F2 quadratic responses. All frozen orbital scores fell. 
+- Prediction — in natural orbitals only Coulomb scattering feeds the discarded two-hole block. Test if its strength or energy gap explains finite change. Estimate 3 s for archived cases.
+- code/scatter.py, data_scatter.jsonl in 1.2 s. New (unconfirmed) — effective denominator rose for all stretched random couplings, coupling strength rose for 82. Short controls show both rise. Inspect energy substitution.
+- code/counter.py, data_counter.jsonl in 1.7 s. New (unconfirmed) — scalar discarded-block response at coupled geometry improves in 8 of 192 stretched random cases at old energy, 192 at new. Short controls 0 at either. Physical stretched 6 of 6 at either.
+- Coulomb source and energy substitution — NOT_TOUCHED both.
+- Initial curvature reversal — NOT_TOUCHED both.
+- CAS(14,10) threshold and 4 Å rank-two certification — NOT_TOUCHED both.
+- Weighted parity covariance bound — NOT_TOUCHED both.
+- Five and six unrestricted odd shells — NOT_TOUCHED both.
+- Prediction — exterior determinant expansion forces a variance budget strong enough for six-shell sharp bound. Estimate 4 s per small suite covering random, isolated, polar, and highly occupied cases, plus archived minor replay.
+- code/parity.py archived 84 checks in 2 s incl 32 direct sums replayed, min eigenvalue slack -2.7e-15. New (unconfirmed) through six. Eight and ten examples consistent. 
+- Prediction — independent determinant sweeps could change the weak F2 trend with more virtuals. Verify full residual in electron space. Pilot two parallel jobs estimated 35 s incl startup, check by 60 s. Double precision for the small gain.
+- Refine pilot completed in 9 s app, workers 0.07 and 1.21 s. Residuals <5e-13. Estimate 35 s for parallel remainder, inspect at 60 s.
+- Refinement 13.5 s app, 32 independent full residuals below 1.65e-12. New (unconfirmed) — F2 lower bounds rise in all eight stretched tests, strict separation at 4 Å in all four, at 3.56 Å in projected nine-orbital. Next — improve upper bounds by optimizing the hole contraction. 
+- Estimate 35 s for two parallel scalar pilots. Optimize the distance from the projected wavefunction to skew rank four. 
+- First upper pilot in 8.25 s app. Noise — variational projection improves loss by only 1–2e-6. New estimate 35 s for four parallel scalar cases including disjoint virtual branches and random measurement orders.
+- Branch pilot 8.53 s app. New (unconfirmed) — F2 scalar upper 0.9908492 below coupled attained 0.9911503 in project CAS(14,10), mo still overlaps. 
+- Conditional branch bound at 3.56 Å — NOT_TOUCHED both.
+- Independent orbital optimization and reversal at 4 Å — NOT_TOUCHED both.
+- Prediction — equality on exhaustive four and six shells implies isolated two-shell groups. Test multiple odd charges and arbitrary graph structure. Estimate 3 s. Final saved-data audits under 5 s per script.
+- Broad parity equality — NOT_TOUCHED own (found .48), MIXED papers (.57). Network statement — MIXED own (.58), NOT_TOUCHED papers.
+- Six-shell equality by covariance saturation — NOT_TOUCHED both.
+- Random active component formula — NOT_TOUCHED both. Underlying graph counting treated as known.
+- graph.py — 12 graph controls passed in 2.5 s, including two odd charges and variable graph connectivity. New (unconfirmed) application.
+- Noise — raw integral comparison failed (0.264) across independent RHF jobs. Atomic p basis and orbital phases need not match. Switched to invariant spectra, valence energies, occupation and parity after removing higher virtuals. 
+- code/audit_followup.py — 1.9 s. Max discrepancy 1.28e-8, max independent electron residual 1.65e-12. Mechanism control counts verified. New (unconfirmed).
+- Breakthrough prediction — fuse individual spinors in det(I+ZU) by disk contractions. The parity generating function is right-half-plane nonvanishing. Exhaustive half odd count has real negative roots. Under every external tilt, absolute off-diagonal covariance row sums should be bounded by the diagonal. Relative entropy then gives an all-pattern product bound.
+- Paired half odd count law — NOT_TOUCHED both (max found .39, .40).
+- General unrestricted parity via real roots — NOT_TOUCHED both.
+- Arbitrary even exhaustive equality — NOT_TOUCHED both.
+- Shell Finner inequality — NOT_TOUCHED both.
+- Estimate 4 s per small suite. Verify root reconstruction, all pattern bounds, tilted covariance, and moment inequalities, including broken symmetry and a bath.
+- General half-plane Finner via tilted odds — NOT_TOUCHED both.
+- Arbitrary Slater determinants via Asano — NOT_TOUCHED both (own found .48). Recheck requested.
+- Noise — fifth-order repeated root at -1 numerically split by 0.0014 at k=10 matched. Corrected matched controls to test binomial coefficients directly and retained numerical roots in random cases. First archive data_lee_yang.jsonl mixes these treatments. Final uniform rerun data_roots.jsonl estimate under 4 s.
+- General Slater recheck — NOT_TOUCHED both.
+- Bath count factorization and equality — NOT_TOUCHED both.
+- New (unconfirmed) — code/lee_yang.py verified 39 examples, 390 tilts, 1 s. Maximum reconstruction discrepancy 2.23e-15. All k solved by shell contraction. Additional independent bath suite estimated under 3 s.
+- code/bath.py — 39 nonexhaustive tests passed in 1.3 s including matched equality and arbitrary unpaired controls. New (unconfirmed).
+- Final audit — all code parsed, 79 local links resolved across 12 findings and tables, 56 iodine rows, six archives checked for completeness. Literature scope limited to check.py. 
+- Next — stability of the matching theorem with several active channels per shell, scalar prediction of the sign, and residual uncertainty in the 3.56 Å mo rank-two bounds.
+
+### Final round
+- Estimates — record checks 5–25 s each, profile and local data audits 1–5 s, single Modal probe 30–55 s. Inspect on return or at 60 s. Double precision for CI.
+- Profile via python -m modal passed. probe_modal.py 8.4 s app, data_elements.jsonl. Known but neat — Au has CRENBL SO, actinides tested have zero. Use all-electron one-body X2C.
+- Noise — PowerShell MatchInfo table read failed. Plain string reread passed. Scalar screen frozen before cross-species runs — F1 < .8 and 1-F2 > .005 predicts F1 down F2 up. Estimate 55 s parallel integral pilots.
+- Scalar predictor, CAS(34,19) question, cross-species two-hole question — NOT_TOUCHED both for each.
+- Pilot partial — Au2, AuI, IBr 8.6 s, finite. Slower all-electron tasks still pending. No worker errors. Next — run remaining ECP cases in parallel, estimate 45 s.
+- Resumed. All 34 ECP transfer jobs present. Remaining X2C ThO and UO²⁺ (6 jobs). Estimate 60–200 s each in parallel on Modal, 240 s timeout. Inspect at 60 s. Scoring of frozen predictor under 2 s locally.
+- code/predict.py — frozen screen on 34 ECP transfer jobs: TP 8, FP 0, FN 3, TN 20, excluded 3 (degenerate). Misses all polar stretched (AuBr 3.9, AuI 4.0, ICl 3.2), scalar F1 0.81–0.87. Au2 shows no SOC effect at any distance (6s sigma), screen negative via 1-F2 < 1.5e-4. Any revision is post hoc and needs a held-out set.
+- Noise — X2C spin-free subtraction broadcast error; replaced with explicit einsum. pyscf absent locally, so the Modal asserts (Hermitian, time reversal, nonzero) serve as the check. Rerun ThO, UO2+ estimate 60–200 s.
+- Post hoc onset audit — no universal scalar threshold. I2 reverses from 3.10 Å at F1 0.918, loss 0.0049 (mo). Br2 project still negative at loss 0.00557. Frozen screen precise but conservative. Au2 opposite sign, dF1 up to +2.6e-4, dF2 down ≤1.3e-5. Au–X loss falls with stretch, halogens rise.
+- Actinide X2C transfer — 4 of 6 finished in 207–216 s, ThO 1.85 and 2.6 hit the 240 s timeout (not rerun). ThO 2.2, UO2+ 2.1, 2.4 TN. UO2+ 1.8 excluded (gap 1.7e-16 scalar, F1 0.5 coupled). Closed-shell RHF for U(IV) is not physical, so these are model checks only. Totals with ECP set — TP 8, FP 0, FN 3, TN 23, excluded 4.
+
+### Continuation, 2026-12-19
+- Estimates from prior runs and timing file — local reads and tiny audits 1–4 s, check.py 5–25 s each, Modal profile 3 s. Check at return or 60 s for short work. Double precision for all tests. Novelty via check.py only.
+- Predictions — small relative deficit of the uniform parity probability controls total leakage across shell pairs via exterior weights. Audit unfinished transfer screen before new comparisons.
+- predict.py replay confirmed 8 TP, 0 FP, 3 FN, 23 TN, 4 exclusions in 1.4 s with profile check. All CRENBL jobs used LUMO. Profile [removed].
+- Prospective test on new distances in IBr, ICl, BrCl and new species AuCl, AgBr, AgI, AgAg. Keep original conditions. Compare F1 alone <.8, loss alone >.005, and relaxed (.9,.0005) chosen on earlier misses. Same degeneracy rules. Control by shuffling outcomes within species.
+- Pilot one AgI and one AuCl in parallel, estimate 25 s. Reuse transfer.py with Ag substitutions. Plan full occupied-space gold check at the old distances.
+- Shell stability and transfer screen with gold contrast — NOT_TOUCHED both for each.
+- Pilot passed, 9.31 s app. Estimate 40 s for remaining 42 jobs. Resume enabled.
+- Frontier map completed at 9.89 app seconds. New (unconfirmed) — TP,FP,FN,TN = 8,0,11,25. Relaxed 11,6,8,19. Eight misses in silver halides near unit fidelity. Ag reversal question — NOT_TOUCHED both.
+- Prospectively test all 78 CRENBL geometries with all occupied orbitals active and LUMO retained. Predict gold dimer opposite signs and persistence of small silver-halide reversals. Main response predictor — six-dimensional Ritz with scalar perturbation vectors versus ordinary Krylov, score exact joint direction. Also inspect 2,3,4,8. Requires SO integrals, unlike scalar screen. Pilot 25 s.
+- Six-vector comparison — NOT_TOUCHED both. Pilot passed 10.78 app seconds, scalar and coupled scores checked via skew matrix action. Estimate 50 s for remaining 75 in parallel.
+- Semicore app 17.33 s, 78 results, 75 clear. Scalar screen 14,1,15,45. Six responses both signs correct in 75, residual/replay max 3.14e-14. Gold opposite signs through 38 electrons. New (unconfirmed). Six-vector outcome and threshold shell fidelity — NOT_TOUCHED both for each.
+- Next four-hole pilot, 40 s, then map. Keep original smaller occupied spaces, append next isolated virtual to avoid cutting a multiplet. Predicted sensitivity of tiny silver gains. Compare attained values only when brackets overlap. Test response on archived homonuclear and rotated models in separate job.
+- Four-hole pilot 13.92 app seconds passed. Estimate 50 s for remaining 37 cases in parallel.
+- Tiny response replay of 64 saved p-shell problems plus 320 rotations, estimate 3–5 s (66 by 66). Fixed 1e-6 gap rule. Additional stress at twice nominal SOC.
+- stress.py 3.2 s. Six-vector response signs 59/59 nominal, 59/59 double, 320/320 rotated. Known but neat — ordinary Krylov also performs well on rotations (314/320).
+- metals_modal.py 39 complete, last AgI 3.8 60.67 s worker, 71.7 s app. Individual 40-sweep fits unconverged for halides. Noise — preliminary sign changes unreliable. Next L-BFGS joint orbital refinement using analytic complex gradient and finite difference plus minor checks. Pilot 25 s.
+- Noise — pilot failed monotonicity on AgI after Au2 completed in 6.78 app seconds. Diagnose analytic gradient and chart (15 s).
+- AgI retry diagnosis — near-parallel determinants with absolute overlap .99998562 produced 1.3e-12 Gram score decrease. Select by full vector QR at each epoch. Estimate 45 s for 38 remaining rows.
+- Joint run complete in 13.02 app seconds. AuBr at 3.4 showed large Gram gradient. 28 silver-halide states gave absolute determinant overlaps >.9998. Noise risk — these may be saddles in the complex chart. Predict imaginary splits beat real splits. Estimate 25 s pilot with four phases per fitted state.
+- Four-phase pilot passed 10.42 app seconds, improved both cases. Map remaining 27 halides, estimate 40 s. Shell stability small random tests estimated under 4 s.
+- splitfit_modal.py 14.2 app seconds. Imaginary split better for all 28 silver-halide states. New (unconfirmed). Complex split analytic and observed AgBr vs AgI claims — NOT_TOUCHED both for each.
+- shell_stability.py 112 cases in 1.2 s, 76 in range, max leakage/D 2.01454, all predictions confirmed. New (unconfirmed).
+- Stress upper limit prediction — 4x rotated SOC should break six-vector sign accuracy. Replay tiny saved matrices estimated 3 s. Subsequent summary checks under 5 s.
+- strong.py 3 s. 317/320 both signs at fourfold strength, three iodine failures. audit_transfer.py 2.6 s — 75/75 versus 40/75 in six-vector comparison. Frontier shuffle reference .00533. All virtual refreezing errors below 6.1e-13. Finite-step probe favored imaginary in 23/28 Ag halide states. Next exact tangent derivative check via five Fourier samples, estimate 4 s.
+- tangent.py 2.6 s — 28 comparisons with replay error <6.7e-16, local sign confirmed in 23. Minimum improvement over limiting tangent 3.54e-8 rounded down. New (unconfirmed).
+- Six-vector rotation limits and derivative versus finite-phase outcome — NOT_TOUCHED both. Literature scope restricted to the permitted paper catalog. External priority unknown.
+- Audit 2 s — 131 links resolved across 18 files, all Python sources parsed. Active sizes 7315 and 14950 configurations, 28 skipped multiplets. Findings 11–14 and digest added. Final small consistency check estimated 3 s.
+- Next — optimal shell matching constant, sign error estimates from residuals, global certification of four-hole halide comparisons.
+- Verification — digest and overview IDs, archive lengths and six-vector success counts checked against the saved rows.
